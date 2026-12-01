@@ -1,3 +1,7 @@
+const h1 = document.getElementById('h1');
+h1.style.textAlign = 'center';
+
+
 // Make a function that randomly returns 0, 1, or 2
 // Then change function to return "rock", "paper", and "scissors" instead of integers
 function getComputerChoice() {
