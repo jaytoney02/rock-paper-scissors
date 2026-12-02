@@ -9,7 +9,7 @@ const paper = document.getElementById('paper');
 const scissors = document.getElementById('scissors');
 const results = document.getElementById('results');
 let humanChoice;
-console.log(results)
+
 
 // when I press any button, my choice is automatically assigned
 // 
@@ -40,7 +40,8 @@ function getComputerChoice() {
 rock.addEventListener('click', function() {
     humanChoice = 'rock';
     // getComputerChoice();
-    playRound(getComputerChoice(), humanChoice)
+    playRound(getComputerChoice(), humanChoice);
+    scoreTally();
 })
 
 
@@ -74,52 +75,54 @@ rock.addEventListener('click', function() {
             (humanScore += 1)
             console.log('You win. Paper beats rock!');
             li.textContent = `You win. Paper beats rock! 
-            Score -> You: ${humanScore} Computer ${computerScore}`;
+                Score -> You: ${humanScore} Computer ${computerScore}`;
 
         } else if (computerChoice === "rock" && humanChoice === "scissors") {
             (computerScore += 1)
             console.log('You lose. Rock beats scissors!');
             li.textContent = `You lose. Rock beats scissors! 
-            Score -> You: ${humanScore} Computer ${computerScore}`;
+                Score -> You: ${humanScore} Computer ${computerScore}`;
         } else if (computerChoice === "scissors" && humanChoice === "paper") {
             (computerScore += 1)
             console.log('You lose. Scissors beats paper!');
             li.textContent = `You lose. Scissors beats paper! 
-            Score -> You: ${humanScore} Computer ${computerScore}`;
+                Score -> You: ${humanScore} Computer ${computerScore}`;
         } else if (computerChoice === "paper" && humanChoice === "scissors") {
             (humanScore += 1)
             console.log('You win. scissors beats paper!');
             li.textContent = `You win. scissors beats paper!
-            Score -> You: ${humanScore} Computer ${computerScore}`;
+                Score -> You: ${humanScore} Computer ${computerScore}`;
         } else if (computerChoice === "scissors" && humanChoice === "rock") {
             (humanScore += 1)
             console.log('You win. rock beats scissors!')
             li.textContent = `You win. rock beats scissors! 
-            Score -> You: ${humanScore} Computer ${computerScore}`;
+                Score -> You: ${humanScore} Computer ${computerScore}`;
         } else if (computerChoice === "paper" && humanChoice === "rock") {
             (computerScore += 1)
             console.log('You lose. Paper beats rock! ')
             li.textContent = `You lose. Paper beats rock! 
-            Score -> You: ${humanScore} Computer ${computerScore}`;
+                Score -> You: ${humanScore} Computer ${computerScore}`;
         } else {
             (tieScore +=1)
             console.log('tie! You both played the same thing!')
             li.textContent = `It's a tie! You both played the same thing! 
-            Score -> You: ${humanScore} Computer ${computerScore}`;
+                Score -> You: ${humanScore} Computer ${computerScore}`;
         }
         results.appendChild(li)
 
     }
 
     function scoreTally() {
+        const li = document.createElement('li');
         if (tieScore + humanScore + computerScore === 5) {
             if (humanScore > computerScore) {
-                return "**You beat the computer! Good job!**";
+                li.textContent = `**You beat the computer! Good job!**`;
             } else if (humanScore < computerScore) {
-                return "**You lost to the computer! Better luck next time!**";
+                li.textContent = `**You lost to the computer! Better luck next time!**`;
             } else {
-                return "**You tied with the computer!**";
+                li.textContent = `**You tied with the computer!**`;
             }
+            results.appendChild(li)
         }
         
     }
