@@ -30,12 +30,6 @@ function getComputerChoice() {
     }
 }
 
-// getComputer choice runs at page load
-// when a button is clicked, it creates the corresponding variable
-// playRound function is immediately run and compares button choice with computer choice
-// and returns a string
-// tally is automatically updated and a result is given after 5 rounds
-// right after button is pressed, getComputerChoice is automatically ran again
 
 rock.addEventListener('click', function() {
     humanChoice = 'rock';
@@ -58,28 +52,10 @@ scissors.addEventListener('click', function() {
     scoreTally();
 })
 
-// function getHumanChoice() {
-//     // let humanChoice = (prompt("Rock, paper or scissors").toLowerCase())
-//     if (humanChoice === "rock") {
-//         return "rock";
-//     } if (humanChoice === "paper") {
-//         return "paper";
-//     } if (humanChoice === "scissors") {
-//         return "scissors";
-//     } 
-// }
-
-
-// Make function that takes getComputerChoice and getHumanChoice as arguments, and compares them to each other to get a winner
-// Add score tally by incrementing humanScore and computerScore
-
-// function playGame() {
 
     let humanScore = 0;
     let computerScore = 0;
-    let tieScore = 0;
-    // const humanSelection = getHumanChoice();
-    // const computerSelection = getComputerChoice();
+
 
     function playRound(computerChoice, humanChoice) {
         // create list that outputs the result of each round
@@ -116,7 +92,7 @@ scissors.addEventListener('click', function() {
             li.textContent = `You lose. Paper beats rock! 
                 Score -> You: ${humanScore} Computer ${computerScore}`;
         } else {
-            (tieScore +=1)
+
             console.log('tie! You both played the same thing!')
             li.textContent = `It's a tie! You both played the same thing! 
                 Score -> You: ${humanScore} Computer ${computerScore}`;
@@ -127,7 +103,7 @@ scissors.addEventListener('click', function() {
 
     function scoreTally() {
         const li = document.createElement('li');
-        if (tieScore + humanScore + computerScore === 5) {
+        if (humanScore === 5 || computerScore === 5) {
             if (humanScore > computerScore) {
                 li.textContent = `**You beat the computer! Good job!**`;
             } else if (humanScore < computerScore) {
@@ -140,16 +116,6 @@ scissors.addEventListener('click', function() {
         
     }
 
-//     console.log(playRound(getComputerChoice(),getHumanChoice()));
-//     console.log(playRound(getComputerChoice(),getHumanChoice()));
-//     console.log(playRound(getComputerChoice(),getHumanChoice()));
-//     console.log(playRound(getComputerChoice(),getHumanChoice()));
-//     console.log(playRound(getComputerChoice(),getHumanChoice()));
-//     console.log(scoreTally())
-// }
-
-// playGame()
-// getComputerChoice()
 
 
 
