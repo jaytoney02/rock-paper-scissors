@@ -44,6 +44,19 @@ rock.addEventListener('click', function() {
     scoreTally();
 })
 
+paper.addEventListener('click', function() {
+    humanChoice = 'paper';
+    // getComputerChoice();
+    playRound(getComputerChoice(), humanChoice);
+    scoreTally();
+})
+
+scissors.addEventListener('click', function() {
+    humanChoice = 'scissors';
+    // getComputerChoice();
+    playRound(getComputerChoice(), humanChoice);
+    scoreTally();
+})
 
 // function getHumanChoice() {
 //     // let humanChoice = (prompt("Rock, paper or scissors").toLowerCase())
